@@ -21,7 +21,19 @@ Trendzy is an online shopping platform where users can explore products, view pr
 
 ## Screenshots
 
-Add your project screenshots in the `screenshots` folder.
+## Screenshots
+
+### Homepage
+![Trendzy Homepage](screenshots/homepage.png)
+
+### Product Details
+![Product Details](screenshots/product-detail.png)
+
+### Shopping Cart
+![Shopping Cart](screenshots/cart.png)
+
+### Checkout
+![Checkout](screenshots/checkout.png)
 
 <!-- Uncomment these lines after adding the matching screenshot files -->
 
