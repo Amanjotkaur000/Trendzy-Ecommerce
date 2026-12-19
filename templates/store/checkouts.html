@@ -1,26 +1,200 @@
-{% extends 'store/base.html' %} {% block content %}
 
-<div class="row justify-content-center">
-  <div class="col-md-6">
-    <div class="card shadow-sm">
-      <div class="card-header" style="background: #1c5253; color: #f3ffc6">
-        <h5 class="mb-0">📦 Confirm Your Order</h5>
-      </div>
-      <div class="card-body">
-        <p class="fw-bold">
-          Order Total:
-          <span class="price fs-5">₹{{ cart.total }}</span>
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<style>
+    .checkout-wrapper {
+        max-width: 720px;
+        margin: 20px auto;
+    }
+
+    .checkout-heading {
+        color: #123b3a;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .checkout-subtitle {
+        color: #858b83;
+        font-size: 14px;
+    }
+
+    .checkout-card {
+        border: 1px solid #eeece5 !important;
+        border-radius: 18px !important;
+        overflow: hidden;
+    }
+
+    .checkout-header {
+        background: #123b3a;
+        color: white;
+        padding: 22px 25px;
+    }
+
+    .checkout-header h5 {
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .checkout-body {
+        padding: 28px;
+    }
+
+    .order-total-box {
+        background: #f8f7f3;
+        border: 1px solid #eeece5;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 25px;
+    }
+
+    .total-label {
+        color: #6e7972;
+        font-size: 14px;
+    }
+
+    .total-amount {
+        color: #123b3a;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .checkout-body form p {
+        margin-bottom: 18px;
+    }
+
+    .checkout-body form label {
+        display: block;
+        color: #294743;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .checkout-body form input,
+    .checkout-body form textarea,
+    .checkout-body form select {
+        width: 100%;
+        border: 1px solid #dedfd6;
+        border-radius: 9px;
+        padding: 11px 13px;
+        font-size: 14px;
+        background: #fff;
+        color: #263d39;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .checkout-body form input:focus,
+    .checkout-body form textarea:focus,
+    .checkout-body form select:focus {
+        border-color: #123b3a;
+        box-shadow: 0 0 0 3px rgba(18,59,58,0.08);
+    }
+
+    .checkout-body form textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .checkout-body form ul.errorlist {
+        color: #b33c35;
+        font-size: 12px;
+        padding-left: 18px;
+        margin-top: 5px;
+    }
+
+    .place-order-btn {
+        width: 100%;
+        border: none;
+        border-radius: 30px;
+        padding: 14px;
+        background: #123b3a;
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    .place-order-btn:hover {
+        background: #d6b56d;
+        color: #123b3a;
+    }
+
+    .secure-note {
+        color: #858b83;
+        font-size: 12px;
+        text-align: center;
+        margin-top: 17px;
+    }
+
+    @media(max-width: 576px) {
+        .checkout-heading {
+            font-size: 23px;
+        }
+
+        .checkout-body {
+            padding: 20px;
+        }
+
+        .checkout-header {
+            padding: 18px 20px;
+        }
+    }
+</style>
+
+<div class="checkout-wrapper">
+
+    <!-- HEADING -->
+    <div class="mb-4">
+        <h2 class="checkout-heading">Complete Your Order 📦</h2>
+        <p class="checkout-subtitle">
+            Just one more step! Enter your details to confirm your purchase.
         </p>
-        <hr />
-        <form method="post">
-          {% csrf_token %} {{ form.as_p }}
-          <button class="btn btn-trendzy w-100 fw-bold mt-2">
-            ✅ Place Order
-          </button>
-        </form>
-      </div>
     </div>
-  </div>
+
+    <div class="card checkout-card shadow-sm">
+
+        <!-- HEADER -->
+        <div class="checkout-header">
+            <h5>✦ Order Confirmation</h5>
+        </div>
+
+        <div class="checkout-body">
+
+            <!-- ORDER TOTAL -->
+            <div class="order-total-box">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="total-label">Total Amount to Pay</div>
+                        <div class="total-amount">
+                            ₹{{ cart.total }}
+                        </div>
+                    </div>
+
+                    <div style="font-size:38px;">🛍️</div>
+                </div>
+            </div>
+
+            <!-- CHECKOUT FORM -->
+            <form method="post">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="place-order-btn mt-2">
+                    ✓ Confirm & Place Order
+                </button>
+            </form>
+
+            <p class="secure-note">
+                ✦ Thank you for choosing Trendzy!
+            </p>
+
+        </div>
+    </div>
+
 </div>
 
 {% endblock %}

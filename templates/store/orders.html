@@ -1,34 +1,255 @@
-{% extends 'store/base.html' %} {% block content %}
 
-<h4 style="color: #1c5253" class="mb-3">📦 My Orders</h4>
+{% extends 'store/base.html' %}
 
-{% for order in orders %}
-<div class="card mb-3 shadow-sm">
-  <div
-    class="card-header d-flex justify-content-between align-items-center"
-    style="background: #1c5253; color: #f3ffc6"
-  >
-    <span>Order #{{ order.id }} — {{ order.created_at|date:'d M Y' }}</span>
-    <span class="badge" style="background: #f3ffc6; color: #1c5253">
-      {{ order.get_status_display }}
-    </span>
-  </div>
-  <div class="card-body">
-    {% for item in order.items.all %}
-    <p class="mb-1 text-muted">
-      {{ item.product.name }} × {{ item.quantity }} —
-      <span class="price">₹{{ item.price }}</span>
+{% block content %}
+
+<style>
+    .orders-heading {
+        color: #123b3a;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .orders-subtitle {
+        color: #858b83;
+        font-size: 14px;
+    }
+
+    .order-card {
+        border: 1px solid #eeece5 !important;
+        border-radius: 16px !important;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+    .order-card:hover {
+        box-shadow: 0 8px 22px rgba(18,59,58,0.09);
+    }
+
+    .order-header {
+        background: #123b3a;
+        color: white;
+        padding: 17px 22px;
+    }
+
+    .order-number {
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .order-date {
+        font-size: 12px;
+        color: #d7e2da;
+        margin-top: 4px;
+    }
+
+    .order-status {
+        background: #e5c982;
+        color: #123b3a;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .order-body {
+        padding: 22px;
+    }
+
+    .order-section-title {
+        color: #123b3a;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 14px;
+    }
+
+    .order-product {
+        background: #f8f7f3;
+        border-radius: 9px;
+        padding: 12px 14px;
+        margin-bottom: 9px;
+    }
+
+    .product-title {
+        color: #365653;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .product-price {
+        color: #123b3a;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .order-total {
+        color: #123b3a;
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .shipping-address {
+        background: #f8f7f3;
+        padding: 13px;
+        border-radius: 10px;
+        color: #69766e;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .empty-orders {
+        background: white;
+        border: 1px solid #eeece5;
+        border-radius: 18px;
+        padding: 60px 20px;
+    }
+
+    .shop-btn {
+        display: inline-block;
+        background: #123b3a;
+        color: white;
+        padding: 11px 25px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .shop-btn:hover {
+        background: #d6b56d;
+        color: #123b3a;
+    }
+
+    @media(max-width: 576px) {
+        .orders-heading {
+            font-size: 23px;
+        }
+
+        .order-header {
+            padding: 15px;
+        }
+
+        .order-body {
+            padding: 16px;
+        }
+
+        .order-number {
+            font-size: 13px;
+        }
+    }
+</style>
+
+<!-- PAGE HEADING -->
+<div class="mb-4">
+    <h2 class="orders-heading">My Orders 📦</h2>
+    <p class="orders-subtitle">
+        Track your purchases and view your order details.
     </p>
-    {% endfor %}
-    <hr />
-    <strong class="price">Total: ₹{{ order.total_price }}</strong>
-    <br />
-    <small class="text-muted">📍 {{ order.shipping_address }}</small>
-  </div>
 </div>
+
+<!-- ORDERS LIST -->
+{% for order in orders %}
+
+<div class="card order-card shadow-sm mb-4">
+
+    <!-- ORDER HEADER -->
+    <div class="order-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+        <div>
+            <div class="order-number">
+                Order #{{ order.id }}
+            </div>
+
+            <div class="order-date">
+                Placed on {{ order.created_at|date:'d M Y' }}
+            </div>
+        </div>
+
+        <span class="order-status">
+            {{ order.get_status_display }}
+        </span>
+
+    </div>
+
+    <!-- ORDER BODY -->
+    <div class="order-body">
+
+        <h6 class="order-section-title">
+            Order Items
+        </h6>
+
+        {% for item in order.items.all %}
+
+        <div class="order-product d-flex justify-content-between align-items-center gap-2">
+
+            <div>
+                <div class="product-title">
+                    {{ item.product.name }}
+                </div>
+
+                <small class="text-muted">
+                    Quantity: {{ item.quantity }}
+                </small>
+            </div>
+
+            <div class="product-price">
+                ₹{{ item.price }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <hr style="border-color:#eeece5;">
+
+        <!-- TOTAL -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <strong style="color:#365653;font-size:14px;">
+                Order Total
+            </strong>
+
+            <span class="order-total">
+                ₹{{ order.total_price }}
+            </span>
+        </div>
+
+        <!-- SHIPPING ADDRESS -->
+        <div class="shipping-address">
+            <strong style="color:#123b3a;">
+                📍 Delivery Address
+            </strong>
+            <br>
+            {{ order.shipping_address }}
+        </div>
+
+    </div>
+
+</div>
+
 {% empty %}
-<div class="text-center py-5 bg-white rounded shadow-sm">
-  <p class="fs-5 text-muted">No orders yet!</p>
-  <a href="/" class="btn btn-trendzy px-4">Start Shopping</a>
+
+<!-- EMPTY ORDERS -->
+<div class="empty-orders text-center shadow-sm">
+
+    <div style="font-size:60px;margin-bottom:15px;">
+        📦
+    </div>
+
+    <h4 style="color:#123b3a;font-weight:800;">
+        No Orders Yet!
+    </h4>
+
+    <p class="text-muted mb-4">
+        You haven't placed any orders.
+        Start exploring our collection today!
+    </p>
+
+    <a href="/" class="shop-btn">
+        Start Shopping →
+    </a>
+
 </div>
-{% endfor %} {% endblock %}
+
+{% endfor %}
+
+{% endblock %}

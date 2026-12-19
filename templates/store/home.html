@@ -1,74 +1,351 @@
-{% extends 'store/base.html' %} {% block content %}
 
-<!-- Category Filter -->
-<div class="mb-3 d-flex flex-wrap gap-2">
-  <a
-    href="/"
-    class="btn-outline-trendzy {% if not request.GET.category %}active{% endif %}"
-    >All</a
-  >
-  {% for cat in categories %}
-  <a
-    href="/?category={{ cat.id }}"
-    class="btn-outline-trendzy"
-    style="{% if request.GET.category == cat.id %}background:#1C5253;color:#F3FFC6;{% endif %}"
-  >
-    {{ cat.name }}
-  </a>
-  {% endfor %}
-</div>
+{% extends 'store/base.html' %}
 
-<!-- Products Grid -->
-<div class="row row-cols-2 row-cols-md-4 g-3">
-  {% for product in products %}
-  <div class="col">
-    <div class="card h-100 product-card border-0">
-      {% if product.image %}
-      <img
-        src="{{ product.image.url }}"
-        class="card-img-top p-2"
-        style="height: 160px; object-fit: contain"
-      />
-      {% else %}
-      <div
-        class="d-flex align-items-center justify-content-center"
-        style="height: 160px; background: #eaffd6; font-size: 3rem"
-      >
-        📦
-      </div>
-      {% endif %}
+{% block title %}Trendzy | Discover Your Style{% endblock %}
 
-      <div class="card-body p-2">
-        <h6 class="card-title mb-1" style="color: #1c5253">
-          {{ product.name }}
-        </h6>
-        <div class="d-flex align-items-center flex-wrap gap-1">
-          <span class="price">₹{{ product.price }}</span>
-          {% if product.old_price %}
-          <small class="text-muted text-decoration-line-through">
-            ₹{{ product.old_price }}
-          </small>
-          <span class="badge badge-off"
-            >{{ product.discount_percent }}% off</span
-          >
-          {% endif %}
-        </div>
-      </div>
+{% block content %}
 
-      <div class="card-footer bg-white border-0 p-2">
-        <a
-          href="{% url 'product_detail' product.pk %}"
-          class="btn btn-trendzy w-100 btn-sm"
-          >View Details</a
-        >
-      </div>
+<style>
+    /* HERO SECTION */
+    .hero-section {
+        background: linear-gradient(120deg, #123b3a, #285e58);
+        border-radius: 20px;
+        padding: 45px 40px;
+        color: #fff;
+        margin-bottom: 35px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(28px, 4vw, 43px);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 15px;
+    }
+
+    .hero-section p {
+        color: #e0e8df;
+        font-size: 15px;
+        max-width: 430px;
+    }
+
+    .hero-label {
+        color: #e5c982;
+        font-size: 12px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        background: #e0c17b;
+        color: #123b3a;
+        padding: 12px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+
+    .hero-btn:hover {
+        background: #f1d89e;
+        color: #123b3a;
+        transform: translateY(-2px);
+    }
+
+    .hero-decoration {
+        position: absolute;
+        right: 8%;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 125px;
+        opacity: 0.14;
+    }
+
+    /* SECTION HEADING */
+    .section-heading {
+        font-size: 25px;
+        font-weight: 800;
+        color: #123b3a;
+        margin-bottom: 5px;
+    }
+
+    .section-subtitle {
+        color: #858b83;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    /* CATEGORY FILTER */
+    .category-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .category-list a {
+        text-decoration: none;
+        border: 1px solid #dedfd6;
+        color: #365653;
+        background: white;
+        border-radius: 30px;
+        padding: 9px 19px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .category-list a:hover,
+    .category-list a.active {
+        background: #123b3a;
+        color: #f5e9c9;
+        border-color: #123b3a;
+    }
+
+    /* PRODUCT CARD */
+    .product-card {
+        border-radius: 15px !important;
+        border: 1px solid #eeece5 !important;
+        overflow: hidden;
+        height: 100%;
+        transition: 0.3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 25px rgba(18,59,58,0.12);
+    }
+
+    .product-image-wrapper {
+        height: 195px;
+        background: #fff;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-image {
+        transform: scale(1.07);
+    }
+
+    .product-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #263d39;
+        min-height: 35px;
+    }
+
+    .product-price {
+        color: #123b3a;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .old-price {
+        color: #9b9b91;
+        font-size: 12px;
+        text-decoration: line-through;
+    }
+
+    .discount-tag {
+        background: #edf4e8;
+        color: #3c7747;
+        padding: 4px 8px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .product-action {
+        display: block;
+        width: 100%;
+        border-radius: 25px;
+        padding: 9px;
+        text-align: center;
+        background: #123b3a;
+        color: #fff;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        transition: 0.2s;
+    }
+
+    .product-action:hover {
+        background: #d6b56d;
+        color: #123b3a;
+    }
+
+    .empty-products {
+        background: white;
+        border-radius: 15px;
+        padding: 50px 20px;
+        color: #858b83;
+    }
+
+    @media(max-width: 576px) {
+        .hero-section {
+            padding: 30px 22px;
+        }
+
+        .hero-decoration {
+            right: 2%;
+            font-size: 75px;
+        }
+
+        .product-image-wrapper {
+            height: 145px;
+        }
+
+        .section-heading {
+            font-size: 21px;
+        }
+
+        .category-list a {
+            padding: 8px 14px;
+        }
+    }
+</style>
+
+<!-- HERO BANNER -->
+<section class="hero-section">
+    <div class="hero-decoration">✦</div>
+
+    <div class="position-relative" style="z-index:1;">
+        <div class="hero-label">Welcome to Trendzy</div>
+
+        <h1>Discover Your<br>Everyday Style.</h1>
+
+        <p>
+            Explore quality products, discover new favourites
+            and enjoy a smarter shopping experience.
+        </p>
+
+        <a href="#shop-products" class="hero-btn">
+            Explore Collection →
+        </a>
     </div>
-  </div>
-  {% empty %}
-  <div class="col-12">
-    <p class="text-center text-muted py-5">No products found 😢</p>
-  </div>
-  {% endfor %}
-</div>
+</section>
+
+<!-- CATEGORY SECTION -->
+<section class="mb-4">
+    <h2 class="section-heading">Explore Categories</h2>
+    <p class="section-subtitle">
+        Find exactly what you are looking for.
+    </p>
+
+    <div class="category-list">
+
+        <a href="/"
+           class="{% if not request.GET.category %}active{% endif %}">
+            All Products
+        </a>
+
+        {% for cat in categories %}
+        <a href="/?category={{ cat.id }}"
+           class="{% if request.GET.category == cat.id|stringformat:'s' %}active{% endif %}">
+            {{ cat.name }}
+        </a>
+        {% endfor %}
+
+    </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section id="shop-products">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="section-heading">Our Collection</h2>
+            <p class="section-subtitle mb-0">
+                Handpicked products for you.
+            </p>
+        </div>
+    </div>
+
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+
+        {% for product in products %}
+
+        <div class="col">
+            <div class="card product-card">
+
+                <div class="product-image-wrapper">
+
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}"
+                         class="product-image"
+                         alt="{{ product.name }}">
+                    {% else %}
+                    <div style="font-size:55px;">📦</div>
+                    {% endif %}
+
+                </div>
+
+                <div class="card-body px-3 pt-3 pb-2">
+
+                    <h6 class="product-name mb-2">
+                        {{ product.name }}
+                    </h6>
+
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+
+                        <span class="product-price">
+                            ₹{{ product.price }}
+                        </span>
+
+                        {% if product.old_price %}
+                        <span class="old-price">
+                            ₹{{ product.old_price }}
+                        </span>
+
+                        <span class="discount-tag">
+                            {{ product.discount_percent }}% OFF
+                        </span>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-white border-0 px-3 pb-3 pt-1">
+
+                    <a href="{% url 'product_detail' product.pk %}"
+                       class="product-action">
+                        View Details →
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <div class="empty-products text-center">
+                <div style="font-size:40px;">🛍️</div>
+                <h5 class="mt-3">No products found</h5>
+                <p class="mb-0">Try another category or search.</p>
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 
 {% endblock %}

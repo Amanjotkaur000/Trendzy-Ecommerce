@@ -1,38 +1,189 @@
-{% extends 'store/base.html' %} {% block content %}
 
-<div class="row justify-content-center">
-  <div class="col-md-4">
-    <div class="card shadow-sm">
-      <div class="card-header" style="background: #1c5253; color: #f3ffc6">
-        <h5 class="mb-0">Login to Trendzy</h5>
-      </div>
-      <div class="card-body">
-        <form method="post">
-          {% csrf_token %}
-          <div class="mb-3">
-            <label class="form-label" style="color: #1c5253">Username</label>
-            <input type="text" name="username" class="form-control" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label" style="color: #1c5253">Password</label>
-            <input
-              type="password"
-              name="password"
-              class="form-control"
-              required
-            />
-          </div>
-          <button class="btn btn-trendzy w-100 fw-bold">Login</button>
-        </form>
-        <p class="mt-3 text-center text-muted">
-          New here?
-          <a href="{% url 'register' %}" style="color: #1c5253"
-            >Create Account</a
-          >
-        </p>
-      </div>
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<style>
+    .auth-wrapper {
+        max-width: 430px;
+        margin: 35px auto;
+    }
+
+    .auth-card {
+        border: 1px solid #eeece5 !important;
+        border-radius: 18px !important;
+        overflow: hidden;
+        background: white;
+    }
+
+    .auth-header {
+        background: #123b3a;
+        color: white;
+        padding: 28px 25px;
+        text-align: center;
+    }
+
+    .auth-logo {
+        font-size: 32px;
+        color: #e5c982;
+        margin-bottom: 8px;
+    }
+
+    .auth-header h4 {
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+
+    .auth-header p {
+        color: #d7e2da;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .auth-body {
+        padding: 30px;
+    }
+
+    .auth-label {
+        color: #294743;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .auth-input {
+        width: 100%;
+        border: 1px solid #dedfd6;
+        border-radius: 9px;
+        padding: 12px 14px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .auth-input:focus {
+        border-color: #123b3a;
+        box-shadow: 0 0 0 3px rgba(18,59,58,0.08);
+    }
+
+    .auth-btn {
+        width: 100%;
+        background: #123b3a;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 13px;
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 8px;
+        transition: 0.3s;
+    }
+
+    .auth-btn:hover {
+        background: #d6b56d;
+        color: #123b3a;
+    }
+
+    .auth-footer {
+        color: #858b83;
+        font-size: 13px;
+    }
+
+    .auth-footer a {
+        color: #123b3a;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .auth-footer a:hover {
+        color: #b18b43;
+    }
+
+    @media(max-width: 576px) {
+        .auth-body {
+            padding: 23px;
+        }
+
+        .auth-wrapper {
+            margin: 20px auto;
+        }
+    }
+</style>
+
+<div class="auth-wrapper">
+
+    <div class="card auth-card shadow-sm">
+
+        <!-- HEADER -->
+        <div class="auth-header">
+
+            <div class="auth-logo">✦</div>
+
+            <h4>Welcome Back!</h4>
+
+            <p>Login to continue shopping with Trendzy.</p>
+
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div class="auth-body">
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="auth-label">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        class="auth-input"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="auth-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="auth-input"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-btn">
+                    Login to Account →
+                </button>
+
+            </form>
+
+            <div class="auth-footer text-center mt-4">
+                New to Trendzy?
+                <a href="{% url 'register' %}">
+                    Create Account
+                </a>
+            </div>
+
+        </div>
+
     </div>
-  </div>
+
+    <p class="text-center mt-3"
+       style="color:#858b83;font-size:12px;">
+        ✦ Your shopping journey starts here.
+    </p>
+
 </div>
 
 {% endblock %}

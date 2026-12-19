@@ -1,155 +1,290 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Trendzy</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Trendzy | Shop Smarter{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: linear-gradient(to right, #f3ffc6, #ddf48d);
-      }
-      .navbar {
-        background: #1c5253 !important;
-        height: 90px;
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-      }
-      .brand {
-        color: #f3ffc6 !important;
-        font-size: 1.4rem;
-        letter-spacing: 2px;
-      }
-      .nav-link {
-        color: #f3ffc6 !important;
-      }
-      .btn-trendzy {
-        background: #f3ffc6;
-        color: #1c5253;
-        font-weight: 500;
-        border: none;
-      }
-      .btn-trendzy:hover {
-        background: #e0f0a0;
-        color: #1c5253;
-      }
-      .card {
-        border: 0.5px solid #b8d89a;
-        border-radius: 8px;
-        background: white;
-      }
-      .card:hover {
-        transform: translateY(-4px);
-        transition: 0.2s;
-        box-shadow: 0 6px 16px rgba(28, 82, 83, 0.12);
-      }
-      .badge-off {
-        background: #1c5253;
-        color: #f3ffc6;
-        font-size: 10px;
-      }
-      .price {
-        color: #1c5253;
-        font-weight: 500;
-      }
-      .btn-outline-trendzy {
-        border: 1px solid #1c5253;
-        color: #1c5253;
-        background: white;
-        border-radius: 5px;
-        padding: 4px 14px;
-        font-size: 13px;
-      }
-      .btn-outline-trendzy:hover {
-        background: #1c5253;
-        color: #f3ffc6;
-      }
-      footer {
-        height: 80px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: normal;
-        bottom: 0;
-        width: 100%;
-        background: #1c5253;
-        color: #f3ffc6;
-      }
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f7f3;
+            color: #202c2b;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #123b3a !important;
+            padding: 17px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 18px rgba(0,0,0,0.10);
+        }
+
+        .brand {
+            color: #f5e9c9 !important;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: #d6b56d;
+        }
+
+        .nav-link {
+            color: #f5eee0 !important;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 7px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #d6b56d !important;
+        }
+
+        /* SEARCH */
+        .search-box {
+            max-width: 430px;
+        }
+
+        .search-box .form-control {
+            border: 1px solid #e5e1d7;
+            border-radius: 30px;
+            padding: 11px 18px;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        .search-box .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(214,181,109,0.2);
+            border-color: #d6b56d;
+        }
+
+        .btn-trendzy {
+            background: #d6b56d;
+            color: #123b3a;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 22px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .btn-trendzy:hover {
+            background: #e8ca89;
+            color: #123b3a;
+            transform: translateY(-1px);
+        }
+
+        /* GENERAL BUTTONS */
+        .btn-outline-trendzy {
+            border: 1px solid #123b3a;
+            color: #123b3a;
+            background: white;
+            border-radius: 25px;
+            padding: 8px 17px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-outline-trendzy:hover {
+            background: #123b3a;
+            color: white;
+        }
+
+        /* PRODUCT CARDS */
+        .card {
+            border: 1px solid #eee9df;
+            border-radius: 14px;
+            background: white;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(18,59,58,0.12);
+        }
+
+        .card img {
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.04);
+        }
+
+        .badge-off {
+            background: #123b3a;
+            color: #f5e9c9;
+            font-size: 11px;
+            border-radius: 20px;
+            padding: 5px 10px;
+        }
+
+        .price {
+            color: #123b3a;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        /* PAGE CONTENT */
+        .main-content {
+            min-height: 70vh;
+        }
+
+        .alert {
+            border-radius: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #123b3a;
+            color: #e9dfc9;
+            padding: 27px 15px;
+            margin-top: 55px;
+            text-align: center;
+        }
+
+        footer strong {
+            color: #d6b56d;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 991px) {
+            .navbar {
+                padding: 12px 0;
+            }
+
+            .navbar-collapse {
+                padding-top: 15px;
+            }
+
+            .search-box {
+                max-width: 100%;
+                margin: 12px 0;
+            }
+
+            .navbar-nav {
+                padding-top: 8px;
+            }
+
+            .nav-link {
+                margin: 4px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .brand {
+                font-size: 23px;
+            }
+
+            .main-content {
+                margin-top: 18px !important;
+            }
+        }
     </style>
-  </head>
-  <body>
+</head>
+
+<body>
+
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg shadow-sm">
-      <div class="container">
-        <a class="navbar-brand brand fw-bold" href="{% url 'home' %}"
-          >✦ Trendzy</a
-        >
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
 
-        <!-- Search -->
-        <form class="d-flex mx-auto w-50" action="/" method="get">
-          <input
-            class="form-control me-2"
-            name="q"
-            placeholder="Search products..."
-            value="{{ query }}"
-          />
-          <button class="btn btn-trendzy px-3">Search</button>
-        </form>
+            <a class="navbar-brand brand" href="{% url 'home' %}">
+                ✦ Trendzy<span>.</span>
+            </a>
 
-        <!-- Links -->
-        <ul class="navbar-nav ms-auto">
-          {% if user.is_authenticated %}
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'cart' %}">🛒 Cart</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'my_orders' %}">📦 Orders</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'logout' %}">Logout</a>
-          </li>
-          {% else %}
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'login' %}">Login</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'register' %}">Register</a>
-          </li>
-          {% endif %}
-        </ul>
-      </div>
+            <button class="navbar-toggler bg-light" type="button"
+                data-bs-toggle="collapse" data-bs-target="#trendzyNavbar"
+                aria-controls="trendzyNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="trendzyNavbar">
+
+                <form class="d-flex search-box mx-auto" action="/" method="get">
+                    <input class="form-control me-2"
+                        name="q"
+                        placeholder="Search products..."
+                        value="{{ query|default:'' }}">
+                    <button class="btn btn-trendzy">Search</button>
+                </form>
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    {% if user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'cart' %}">🛒 Cart</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'my_orders' %}">📦 Orders</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+                    </li>
+
+                    {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'register' %}">Register</a>
+                    </li>
+
+                    {% endif %}
+
+                </ul>
+            </div>
+        </div>
     </nav>
 
     <!-- FLASH MESSAGES -->
-    <div class="container mt-2">
-      {% for msg in messages %}
-      <div class="alert alert-{{ msg.tags }} alert-dismissible fade show py-2">
-        {{ msg }}
-        <button
-          type="button"
-          class="btn-close"
-          data-bs-dismiss="alert"
-        ></button>
-      </div>
-      {% endfor %}
+    <div class="container mt-3">
+        {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags }} alert-dismissible fade show py-2">
+            {{ msg }}
+            <button type="button" class="btn-close"
+                data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
     </div>
 
-    <!-- CONTENT -->
-    <div class="container my-4">{% block content %}{% endblock %}</div>
+    <!-- PAGE CONTENT -->
+    <main class="container main-content my-4">
+        {% block content %}{% endblock %}
+    </main>
 
     <!-- FOOTER -->
-    <footer class="text-center py-3 mt-5">
-      <small>© 2025 Trendzy — Built with Django</small>
+    <footer>
+        <div>
+            <strong>✦ Trendzy</strong>
+            <p class="mb-1 mt-2">Discover your style. Shop with confidence.</p>
+            <small>© 2026 Trendzy. Built with Django.</small>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  </body>
+
+</body>
 </html>

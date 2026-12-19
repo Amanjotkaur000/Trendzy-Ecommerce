@@ -1,23 +1,184 @@
-{% extends 'store/base.html' %} {% block content %}
 
-<div class="row justify-content-center">
-  <div class="col-md-5">
-    <div class="card shadow-sm">
-      <div class="card-header" style="background: #1c5253; color: #f3ffc6">
-        <h5 class="mb-0">Create Account</h5>
-      </div>
-      <div class="card-body">
-        <form method="post">
-          {% csrf_token %} {{ form.as_p }}
-          <button class="btn btn-trendzy w-100 fw-bold">Register</button>
-        </form>
-        <p class="mt-3 text-center text-muted">
-          Already have an account?
-          <a href="{% url 'login' %}" style="color: #1c5253">Login</a>
-        </p>
-      </div>
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<style>
+    .auth-wrapper {
+        max-width: 480px;
+        margin: 30px auto;
+    }
+
+    .auth-card {
+        border: 1px solid #eeece5 !important;
+        border-radius: 18px !important;
+        overflow: hidden;
+        background: white;
+    }
+
+    .auth-header {
+        background: #123b3a;
+        color: white;
+        padding: 28px 25px;
+        text-align: center;
+    }
+
+    .auth-logo {
+        font-size: 32px;
+        color: #e5c982;
+        margin-bottom: 8px;
+    }
+
+    .auth-header h4 {
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+
+    .auth-header p {
+        color: #d7e2da;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .auth-body {
+        padding: 28px;
+    }
+
+    .auth-body form p {
+        margin-bottom: 17px;
+    }
+
+    .auth-body form label {
+        display: block;
+        color: #294743;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .auth-body form input {
+        width: 100%;
+        border: 1px solid #dedfd6;
+        border-radius: 9px;
+        padding: 11px 13px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .auth-body form input:focus {
+        border-color: #123b3a;
+        box-shadow: 0 0 0 3px rgba(18,59,58,0.08);
+    }
+
+    .auth-body form ul {
+        color: #858b83;
+        font-size: 11px;
+        padding-left: 18px;
+        margin-top: 6px;
+    }
+
+    .auth-body form .helptext {
+        display: block;
+        color: #858b83;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .auth-body form ul.errorlist {
+        color: #b33c35;
+    }
+
+    .auth-btn {
+        width: 100%;
+        background: #123b3a;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 13px;
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 8px;
+        transition: 0.3s;
+    }
+
+    .auth-btn:hover {
+        background: #d6b56d;
+        color: #123b3a;
+    }
+
+    .auth-footer {
+        color: #858b83;
+        font-size: 13px;
+    }
+
+    .auth-footer a {
+        color: #123b3a;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .auth-footer a:hover {
+        color: #b18b43;
+    }
+
+    @media(max-width: 576px) {
+        .auth-wrapper {
+            margin: 20px auto;
+        }
+
+        .auth-body {
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="auth-wrapper">
+
+    <div class="card auth-card shadow-sm">
+
+        <!-- HEADER -->
+        <div class="auth-header">
+
+            <div class="auth-logo">✦</div>
+
+            <h4>Create Your Account</h4>
+
+            <p>Join Trendzy and discover your shopping experience.</p>
+
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="auth-body">
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="auth-btn">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <div class="auth-footer text-center mt-4">
+                Already have an account?
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+            </div>
+
+        </div>
+
     </div>
-  </div>
+
+    <p class="text-center mt-3"
+       style="color:#858b83;font-size:12px;">
+        ✦ Welcome to the Trendzy family!
+    </p>
+
 </div>
 
 {% endblock %}

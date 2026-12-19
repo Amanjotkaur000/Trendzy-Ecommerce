@@ -1,55 +1,294 @@
-{% extends 'store/base.html' %} {% block content %}
 
-<div class="row bg-white rounded p-4 shadow-sm">
-  <!-- Image -->
-  <div class="col-md-4 text-center">
-    {% if product.image %}
-    <img
-      src="{{ product.image.url }}"
-      class="img-fluid rounded"
-      style="max-height: 320px; object-fit: contain"
-    />
-    {% else %}
-    <div
-      class="d-flex align-items-center justify-content-center rounded"
-      style="height: 320px; background: #eaffd6; font-size: 6rem"
-    >
-      📦
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<style>
+    .detail-wrapper {
+        background: #fff;
+        border: 1px solid #eeece5;
+        border-radius: 20px;
+        padding: 35px;
+    }
+
+    .detail-image-box {
+        background: #f8f7f3;
+        border-radius: 16px;
+        min-height: 370px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 25px;
+    }
+
+    .detail-image {
+        width: 100%;
+        height: 320px;
+        object-fit: contain;
+        transition: transform 0.4s;
+    }
+
+    .detail-image:hover {
+        transform: scale(1.05);
+    }
+
+    .detail-category {
+        display: inline-block;
+        background: #edf4e8;
+        color: #3c7747;
+        border-radius: 20px;
+        padding: 7px 14px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+    }
+
+    .detail-name {
+        color: #123b3a;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .detail-price {
+        color: #123b3a;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .detail-old-price {
+        color: #99998f;
+        font-size: 16px;
+        text-decoration: line-through;
+    }
+
+    .detail-discount {
+        background: #edf4e8;
+        color: #3c7747;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .detail-description {
+        color: #747c75;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-top: 22px;
+        white-space: pre-line;
+    }
+
+    .stock-available {
+        color: #36784a;
+        background: #edf7ed;
+        padding: 10px 14px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        display: inline-block;
+        margin: 15px 0;
+    }
+
+    .stock-unavailable {
+        color: #a64c45;
+        background: #fff0ed;
+        padding: 10px 14px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        display: inline-block;
+        margin: 15px 0;
+    }
+
+    .add-cart-btn {
+        display: inline-block;
+        background: #123b3a;
+        color: #fff;
+        text-decoration: none;
+        padding: 14px 35px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    .add-cart-btn:hover {
+        background: #d6b56d;
+        color: #123b3a;
+        transform: translateY(-2px);
+    }
+
+    .back-link {
+        display: inline-block;
+        color: #365653;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .back-link:hover {
+        color: #b18b43;
+    }
+
+    .detail-features {
+        border-top: 1px solid #eeece5;
+        margin-top: 25px;
+        padding-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .feature-item {
+        color: #69766e;
+        font-size: 12px;
+    }
+
+    @media(max-width: 767px) {
+        .detail-wrapper {
+            padding: 18px;
+        }
+
+        .detail-image-box {
+            min-height: 260px;
+            margin-bottom: 25px;
+        }
+
+        .detail-image {
+            height: 230px;
+        }
+
+        .detail-name {
+            font-size: 24px;
+        }
+
+        .detail-price {
+            font-size: 25px;
+        }
+
+        .add-cart-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<a href="/" class="back-link">← Back to Shopping</a>
+
+<div class="detail-wrapper shadow-sm">
+
+    <div class="row g-4 align-items-center">
+
+        <!-- PRODUCT IMAGE -->
+        <div class="col-md-5">
+
+            <div class="detail-image-box">
+
+                {% if product.image %}
+                <img
+                    src="{{ product.image.url }}"
+                    class="detail-image"
+                    alt="{{ product.name }}"
+                >
+                {% else %}
+                <div style="font-size:100px;">📦</div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT INFORMATION -->
+        <div class="col-md-7">
+
+            <span class="detail-category">
+                {{ product.category }}
+            </span>
+
+            <h1 class="detail-name">
+                {{ product.name }}
+            </h1>
+
+            <!-- PRICE -->
+            <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+
+                <span class="detail-price">
+                    ₹{{ product.price }}
+                </span>
+
+                {% if product.old_price %}
+
+                <span class="detail-old-price">
+                    ₹{{ product.old_price }}
+                </span>
+
+                <span class="detail-discount">
+                    {{ product.discount_percent }}% OFF
+                </span>
+
+                {% endif %}
+
+            </div>
+
+            <hr style="border-color:#eeece5;">
+
+            <!-- DESCRIPTION -->
+            <h6 style="color:#123b3a;font-weight:800;">
+                Product Description
+            </h6>
+
+            <p class="detail-description">
+                {{ product.description|default:"Discover this product from our Trendzy collection." }}
+            </p>
+
+            <!-- STOCK STATUS -->
+            {% if product.stock > 0 %}
+
+            <div class="stock-available">
+                ✓ In Stock — {{ product.stock }} available
+            </div>
+
+            <div>
+                <a
+                    href="{% url 'add_to_cart' product.pk %}"
+                    class="add-cart-btn"
+                >
+                    🛒 Add to Cart
+                </a>
+            </div>
+
+            {% else %}
+
+            <div class="stock-unavailable">
+                ✕ Currently Out of Stock
+            </div>
+
+            {% endif %}
+
+            <!-- FEATURES -->
+            <div class="detail-features">
+
+                <div class="feature-item">
+                    ✦ Quality Products
+                </div>
+
+                <div class="feature-item">
+                    ✦ Easy Shopping
+                </div>
+
+                <div class="feature-item">
+                    ✦ Trendzy Collection
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-    {% endif %}
-  </div>
 
-  <!-- Details -->
-  <div class="col-md-8">
-    <h3 style="color: #1c5253">{{ product.name }}</h3>
-    <p class="text-muted mb-2">Category: {{ product.category }}</p>
-
-    <div class="mb-3 d-flex align-items-center gap-3">
-      <span class="fs-3 price">₹{{ product.price }}</span>
-      {% if product.old_price %}
-      <span class="text-muted text-decoration-line-through"
-        >₹{{ product.old_price }}</span
-      >
-      <span class="badge badge-off fs-6"
-        >{{ product.discount_percent }}% OFF</span
-      >
-      {% endif %}
-    </div>
-
-    <p class="text-muted">{{ product.description }}</p>
-
-    {% if product.stock > 0 %}
-    <p style="color: #1c5253">✓ In Stock ({{ product.stock }} left)</p>
-    <a
-      href="{% url 'add_to_cart' product.pk %}"
-      class="btn btn-trendzy px-5 py-2 fs-6"
-    >
-      🛒 Add to Cart
-    </a>
-    {% else %}
-    <p class="text-danger fw-bold">Out of Stock</p>
-    {% endif %}
-  </div>
 </div>
 
 {% endblock %}
